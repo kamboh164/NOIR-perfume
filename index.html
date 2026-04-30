@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR — Luxury Fragrance House</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
+        h1,h2,h3,h4,h5,h6,.font-display{font-family:'Oswald',sans-serif}
+        .font-serif{font-family:'Playfair Display',serif}
+        ::selection{background:#C9A96E;color:#050505}
+
+        :root{
+            --gold:#C9A96E;
+            --gold-light:#E2CB93;
+            --gold-dark:#A8894F;
+            --red:#E30613;
+            --bg:#050505;
+            --card:rgba(18,18,18,0.8);
+        }
+
+        .glass-panel{background:rgba(10,10,10,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,169,110,0.08)}
+        .glass-card{background:var(--card);backdrop-filter:blur(8px);border:1px solid rgba(201,169,110,0.06);transition:all 500ms cubic-bezier(.23,1,.32,1)}
+        .glass-card:hover{border-color:rgba(201,169,110,0.2);transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,0.5),0 0 40px rgba(201,169,110,0.03)}
+
+        @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+        .fade-up{opacity:0;transform:translateY(40px);transition:all 1s cubic-bezier(.23,1,.32,1)}
+        .fade-up.visible{opacity:1;transform:translateY(0)}
+
+        @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+        .shimmer-text{background:linear-gradient(90deg,#C9A96E 0%,#fff 30%,#C9A96E 60%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s linear infinite}
+
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+        @keyframes pulse-gold{0%,100%{box-shadow:0 0 20px rgba(201,169,110,0.1)}50%{box-shadow:0 0 50px rgba(201,169,110,0.2)}}
+        @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+        .product-img{transition:all 800ms cubic-bezier(.23,1,.32,1)}
+        .glass-card:hover .product-img{transform:scale(1.06);opacity:1}
+
+        .nav-link{position:relative;letter-spacing:0.15em}
+        .nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:1px;background:var(--gold);transition:all 400ms ease;transform:translateX(-50%)}
+        .nav-link:hover::after{width:100%}
+        .nav-link:hover{color:var(--gold)}
+
+        .gold-border{border:1px solid rgba(201,169,110,0.15)}
+        .gold-border:hover{border-color:rgba(201,169,110,0.4)}
+
+        .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#050505;font-weight:500;transition:all 400ms ease}
+        .btn-gold:hover{background:linear-gradient(135deg,var(--gold-light),var(--gold));box-shadow:0 8px 30px rgba(201,169,110,0.25);transform:translateY(-1px)}
+
+        .btn-outline-gold{border:1px solid rgba(201,169,110,0.3);color:var(--gold);transition:all 400ms ease}
+        .btn-outline-gold:hover{border-color:var(--gold);background:rgba(201,169,110,0.08);box-shadow:0 0 20px rgba(201,169,110,0.1)}
+
+        .star-filled{color:var(--gold)}
+        .star-empty{color:rgba(255,255,255,0.1)}
+
+        .badge{font-size:9px;letter-spacing:0.15em;font-weight:600;text-transform:uppercase;padding:4px 10px;border-radius:2px}
+        .badge-gold{background:rgba(201,169,110,0.15);color:var(--gold);border:1px solid rgba(201,169,110,0.2)}
+        .badge-red{background:rgba(227,6,19,0.15);color:#ff4d58;border:1px solid rgba(227,6,19,0.2)}
+
+        .note-layer{transition:all 500ms cubic-bezier(.23,1,.32,1);cursor:pointer}
+        .note-layer:hover{transform:scaleX(1.02)}
+        .note-layer.active-note{border-color:var(--gold)!important;box-shadow:0 0 30px rgba(201,169,110,0.1)}
+
+        .marquee-track{display:flex;animation:marquee 30s linear infinite;width:max-content}
+
+        .toast{position:fixed;bottom:30px;right:30px;background:rgba(10,10,10,0.95);backdrop-filter:blur(16px);border:1px solid rgba(201,169,110,0.2);padding:16px 24px;border-radius:4px;transform:translateX(140%);transition:transform 500ms cubic-bezier(.23,1,.32,1);z-index:9999}
+        .toast.show{transform:translateX(0)}
+
+        .search-overlay{position:fixed;inset:0;background:rgba(5,5,5,0.97);backdrop-filter:blur(24px);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding-top:18vh;opacity:0;pointer-events:none;transition:opacity 400ms ease}
+        .search-overlay.active{opacity:1;pointer-events:all}
+
+        .cart-badge{position:absolute;top:-5px;right:-7px;background:var(--gold);color:#050505;font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:0}
+
+        .category-card{border:1px solid rgba(201,169,110,0.06);transition:all 500ms cubic-bezier(.23,1,.32,1)}
+        .category-card:hover{border-color:rgba(201,169,110,0.25);background:rgba(201,169,110,0.04)}
+        .category-card:hover .cat-icon{color:var(--gold);transform:scale(1.1)}
+        .cat-icon{transition:all 400ms ease;color:rgba(255,255,255,0.3)}
+
+        .scrollbar-hide::-webkit-scrollbar{display:none}
+        .scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+
+        @keyframes bounce-down{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+        @keyframes reveal-line{from{width:0}to{width:60px}}
+
+        .hero-line{height:1px;background:var(--gold);animation:reveal-line 1.2s ease-out 0.8s forwards;width:0}
+
+        .img-glow{position:relative}
+        .img-glow::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,169,110,0.08) 0%,transparent 70%);pointer-events:none}
+
+        .filter-btn{transition:all 300ms ease}
+        .filter-btn.active{border-color:var(--gold)!important;background:rgba(201,169,110,0.1)!important;color:var(--gold)!important}
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <div class="flex items-center gap-3">
+            <iconify-icon icon="lucide:check-circle" class="text-[var(--gold)] text-lg"></iconify-icon>
+            <span id="toast-msg" class="text-sm font-light text-gray-300">Added to cart</span>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div id="searchOverlay" class="search-overlay">
+        <div class="w-full max-w-2xl px-6">
+            <div class="flex items-center justify-between mb-8">
+                <span class="font-serif text-2xl">Search Fragrances</span>
+                <button onclick="toggleSearch()" class="text-gray-500 hover:text-white transition-colors"><iconify-icon icon="lucide:x" width="28"></iconify-icon></button>
+            </div>
+            <div class="relative">
+                <iconify-icon icon="lucide:search" class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-600 text-xl"></iconify-icon>
+                <input id="searchInput" type="text" placeholder="Search perfumes, brands, notes..."
+                    class="w-full bg-neutral-900/80 border border-white/5 text-white text-lg py-5 pl-14 pr-6 rounded-sm focus:outline-none focus:border-[var(--gold)] transition-colors placeholder:text-gray-700 font-light">
+            </div>
+            <div class="mt-8">
+                <span class="text-[10px] font-medium tracking-[0.2em] uppercase text-gray-600 mb-4 block">Popular Searches</span>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-4 py-2 gold-border rounded-sm text-sm text-gray-500 hover:text-[var(--gold)] cursor-pointer transition-all">Oud</span>
+                    <span class="px-4 py-2 gold-border rounded-sm text-sm text-gray-500 hover:text-[var(--gold)] cursor-pointer transition-all">Creed Aventus</span>
+                    <span class="px-4 py-2 gold-border rounded-sm text-sm text-gray-500 hover:text-[var(--gold)] cursor-pointer transition-all">Rose</span>
+                    <span class="px-4 py-2 gold-border rounded-sm text-sm text-gray-500 hover:text-[var(--gold)] cursor-pointer transition-all">Baccarat Rouge 540</span>
+                    <span class="px-4 py-2 gold-border rounded-sm text-sm text-gray-500 hover:text-[var(--gold)] cursor-pointer transition-all">Winter Perfumes</span>
+                    <span class="px-4 py-2 gold-border rounded-sm text-sm text-gray-500 hover:text-[var(--gold)] cursor-pointer transition-all">Attar</span>
+                    <span class="px-4 py-2 gold-border rounded-sm text-sm text-gray-500 hover:text-[var(--gold)] cursor-pointer transition-all">Tom Ford</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-panel transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <span class="font-display text-[22px] tracking-[0.3em] uppercase font-light">N<span class="text-[var(--gold)] font-medium">O</span>IR</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-10">
+                <a href="#home" class="nav-link text-[11px] uppercase text-gray-400 transition-colors">Home</a>
+                <a href="#shop" class="nav-link text-[11px] uppercase text-gray-400 transition-colors">Shop</a>
+                <a href="#collections" class="nav-link text-[11px] uppercase text-gray-400 transition-colors">Collections</a>
+                <a href="#notes" class="nav-link text-[11px] uppercase text-gray-400 transition-colors">Scent Guide</a>
+                <a href="#brands" class="nav-link text-[11px] uppercase text-gray-400 transition-colors">Brands</a>
+                <a href="#about" class="nav-link text-[11px] uppercase text-gray-400 transition-colors">About</a>
+            </div>
+            <div class="flex items-center gap-6">
+                <button onclick="toggleSearch()" class="text-gray-500 hover:text-[var(--gold)] transition-colors"><iconify-icon icon="lucide:search" width="18"></iconify-icon></button>
+                <button id="wishlistBtn" class="text-gray-500 hover:text-[var(--gold)] transition-colors hidden sm:block relative">
+                    <iconify-icon icon="lucide:heart" width="18"></iconify-icon>
+                    <span id="wishCount" class="cart-badge hidden" style="background:var(--red);color:#fff">0</span>
+                </button>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-[var(--gold)] transition-colors relative">
+                    <iconify-icon icon="lucide:shopping-bag" width="18"></iconify-icon>
+                    <span id="cartCount" class="cart-badge hidden">0</span>
+                </button>
+                <button id="menuBtn" onclick="toggleMenu()" class="lg:hidden text-gray-400 hover:text-white transition-colors">
+                    <iconify-icon icon="lucide:menu" width="22"></iconify-icon>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="lg:hidden overflow-hidden transition-all duration-500 max-h-0">
+            <div class="px-6 pb-8 pt-4 flex flex-col gap-5 border-t border-white/5">
+                <a href="#home" onclick="toggleMenu()" class="text-xs tracking-[0.2em] uppercase text-gray-400 hover:text-[var(--gold)] transition-colors">Home</a>
+                <a href="#shop" onclick="toggleMenu()" class="text-xs tracking-[0.2em] uppercase text-gray-400 hover:text-[var(--gold)] transition-colors">Shop</a>
+                <a href="#collections" onclick="toggleMenu()" class="text-xs tracking-[0.2em] uppercase text-gray-400 hover:text-[var(--gold)] transition-colors">Collections</a>
+                <a href="#notes" onclick="toggleMenu()" class="text-xs tracking-[0.2em] uppercase text-gray-400 hover:text-[var(--gold)] transition-colors">Scent Guide</a>
+                <a href="#brands" onclick="toggleMenu()" class="text-xs tracking-[0.2em] uppercase text-gray-400 hover:text-[var(--gold)] transition-colors">Brands</a>
+                <a href="#about" onclick="toggleMenu()" class="text-xs tracking-[0.2em] uppercase text-gray-400 hover:text-[var(--gold)] transition-colors">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/70 z-50 opacity-0 pointer-events-none transition-opacity duration-400" onclick="toggleCart()"></div>
+    <div id="cartSidebar" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[#0a0a0a] border-l border-white/5 z-50 transform translate-x-full transition-transform duration-500 flex flex-col" style="transition-timing-function:cubic-bezier(.23,1,.32,1)">
+        <div class="p-6 border-b border-white/5 flex items-center justify-between">
+            <div>
+                <h3 class="font-display text-lg tracking-[0.15em] uppercase">Shopping Bag</h3>
+                <p id="cartItemCount" class="text-gray-600 text-xs mt-0.5">0 items</p>
+            </div>
+            <button onclick="toggleCart()" class="text-gray-500 hover:text-white transition-colors"><iconify-icon icon="lucide:x" width="22"></iconify-icon></button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6 scrollbar-hide">
+            <div id="emptyCart" class="flex flex-col items-center justify-center h-full text-center">
+                <iconify-icon icon="lucide:shopping-bag" width="48" class="text-gray-800 mb-4"></iconify-icon>
+                <p class="text-gray-600 font-light text-sm">Your bag is empty</p>
+                <p class="text-gray-700 text-xs mt-1">Discover your signature scent</p>
+            </div>
+            <div id="cartList" class="hidden space-y-4"></div>
+        </div>
+        <div id="cartFooter" class="hidden p-6 border-t border-white/5 space-y-4">
+            <div class="flex justify-between items-center">
+                <span class="text-gray-500 text-sm">Subtotal</span>
+                <span id="cartTotal" class="font-display text-xl text-[var(--gold)]">$0</span>
+            </div>
+            <button class="w-full btn-gold text-xs font-medium tracking-[0.2em] uppercase py-4 rounded-sm">Proceed to Checkout</button>
+            <button onclick="toggleCart()" class="w-full btn-outline-gold text-xs font-medium tracking-[0.2em] uppercase py-3 rounded-sm">Continue Shopping</button>
+            <p class="text-center text-gray-700 text-[10px] tracking-wider uppercase">Free shipping on orders over $150</p>
+        </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="fixed top-20 left-0 right-0 z-40 bg-[var(--gold)] py-1.5 overflow-hidden" id="marqueeBar">
+        <div class="marquee-track">
+            <span class="text-[10px] tracking-[0.3em] uppercase text-[#050505] font-medium whitespace-nowrap px-8">✦ Free Shipping Over $150</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-[#050505] font-medium whitespace-nowrap px-8">✦ 100% Authentic Guaranteed</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-[#050505] font-medium whitespace-nowrap px-8">✦ New Arrivals Weekly</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-[#050505] font-medium whitespace-nowrap px-8">✦ Easy 14-Day Returns</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-[#050505] font-medium whitespace-nowrap px-8">✦ Free Shipping Over $150</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-[#050505] font-medium whitespace-nowrap px-8">✦ 100% Authentic Guaranteed</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-[#050505] font-medium whitespace-nowrap px-8">✦ New Arrivals Weekly</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-[#050505] font-medium whitespace-nowrap px-8">✦ Easy 14-Day Returns</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-[104px]">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1594035910387-fea081e66aed?w=1920&h=1080&fit=crop&q=80" alt="Luxury Perfume"
+                class="w-full h-full object-cover object-center opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-[#050505]/30"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/50"></div>
+        </div>
+        <div class="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-[var(--gold)] opacity-[0.03] rounded-full blur-[150px]"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
+            <div class="max-w-2xl">
+                <div class="hero-line mb-8" style="animation-delay:0.5s"></div>
+                <div class="inline-flex items-center gap-3 mb-8" style="animation:fadeUp 0.8s ease-out 0.6s forwards;opacity:0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--gold)]"></span>
+                    <span class="text-[10px] font-medium tracking-[0.3em] uppercase text-[var(--gold)]">Autumn / Winter 2025</span>
+                </div>
+
+                <h1 class="mb-6" style="animation:fadeUp 0.8s ease-out 0.8s forwards;opacity:0">
+                    <span class="font-display text-5xl md:text-7xl lg:text-[5.5rem] font-light leading-[0.95] tracking-tight block">The Art of</span>
+                    <span class="font-serif italic text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.95] text-[var(--gold)] block mt-1">Fragrance</span>
+                </h1>
+
+                <p class="text-gray-400 font-light text-base md:text-lg leading-relaxed mb-12 max-w-md" style="animation:fadeUp 0.8s ease-out 1s forwards;opacity:0">
+                    Discover our curated collection of the world's finest perfumes. Each scent tells a story of elegance, crafted by master perfumers.
+                </p>
+
+                <div class="flex flex-wrap gap-4" style="animation:fadeUp 0.8s ease-out 1.2s forwards;opacity:0">
+                    <a href="#shop" class="btn-gold text-[11px] tracking-[0.2em] uppercase px-10 py-4 rounded-sm inline-flex items-center gap-3">
+                        Explore Collection
+                        <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                    </a>
+                    <a href="#notes" class="btn-outline-gold text-[11px] tracking-[0.2em] uppercase px-10 py-4 rounded-sm inline-flex items-center gap-3">
+                        Scent Guide
+                    </a>
+                </div>
+
+                <div class="flex gap-12 mt-20" style="animation:fadeUp 0.8s ease-out 1.4s forwards;opacity:0">
+                    <div>
+                        <span class="font-display text-3xl font-light text-[var(--gold)]">500+</span>
+                        <p class="text-gray-600 text-[10px] tracking-[0.2em] uppercase mt-1">Fragrances</p>
+                    </div>
+                    <div>
+                        <span class="font-display text-3xl font-light text-[var(--gold)]">120+</span>
+                        <p class="text-gray-600 text-[10px] tracking-[0.2em] uppercase mt-1">Luxury Brands</p>
+                    </div>
+                    <div>
+                        <span class="font-display text-3xl font-light text-[var(--gold)]">50K+</span>
+                        <p class="text-gray-600 text-[10px] tracking-[0.2em] uppercase mt-1">Happy Clients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style="animation:bounce-down 2.5s ease-in-out infinite">
+            <span class="text-gray-700 text-[9px] tracking-[0.3em] uppercase">Scroll</span>
+            <iconify-icon icon="lucide:chevron-down" class="text-gray-700" width="16"></iconify-icon>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="border-y border-white/[0.03] bg-[#080808]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-3 md:grid-cols-6">
+                <a href="#shop" class="category-card flex flex-col items-center gap-3 py-7 bg-transparent">
+                    <iconify-icon icon="lucide:user" class="cat-icon text-xl"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-gray-600">Men</span>
+                </a>
+                <a href="#shop" class="category-card flex flex-col items-center gap-3 py-7 bg-transparent">
+                    <iconify-icon icon="lucide:sparkles" class="cat-icon text-xl"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-gray-600">Women</span>
+                </a>
+                <a href="#shop" class="category-card flex flex-col items-center gap-3 py-7 bg-transparent">
+                    <iconify-icon icon="lucide:circle-dot" class="cat-icon text-xl"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-gray-600">Unisex</span>
+                </a>
+                <a href="#shop" class="category-card flex flex-col items-center gap-3 py-7 bg-transparent">
+                    <iconify-icon icon="lucide:flame" class="cat-icon text-xl"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-gray-600">Oud</span>
+                </a>
+                <a href="#shop" class="category-card flex flex-col items-center gap-3 py-7 bg-transparent">
+                    <iconify-icon icon="lucide:droplets" class="cat-icon text-xl"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-gray-600">Attar</span>
+                </a>
+                <a href="#shop" class="category-card flex flex-col items-center gap-3 py-7 bg-transparent">
+                    <iconify-icon icon="lucide:gift" class="cat-icon text-xl"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-gray-600">Gift Sets</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="shop" class="py-28 px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 fade-up">
+                <div>
+                    <span class="text-[10px] font-medium tracking-[0.3em] uppercase text-[var(--gold)] mb-3 block">Curated Selection</span>
+                    <h2 class="font-display text-3xl md:text-5xl font-light tracking-tight">Featured Fragrances</h2>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <button class="filter-btn active px-5 py-2 text-[10px] tracking-[0.15em] uppercase gold-border rounded-sm" data-filter="all">All</button>
+                    <button class="filter-btn px-5 py-2 text-[10px] tracking-[0.15em] uppercase gold-border rounded-sm text-gray-600" data-filter="men">Men</button>
+                    <button class="filter-btn px-5 py-2 text-[10px] tracking-[0.15em] uppercase gold-border rounded-sm text-gray-600" data-filter="women">Women</button>
+                    <button class="filter-btn px-5 py-2 text-[10px] tracking-[0.15em] uppercase gold-border rounded-sm text-gray-600" data-filter="unisex">Unisex</button>
+                </div>
+            </div>
+            <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Offer Banner -->
+    <section id="collections" class="py-28 px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1920&h=700&fit=crop&q=80" alt="Special Offer"
+                class="w-full h-full object-cover opacity-15">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/95 to-[#050505]/60"></div>
+        </div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[var(--gold)] opacity-[0.04] rounded-full blur-[150px]"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-up">
+                    <span class="inline-flex items-center gap-2 mb-6">
+                        <iconify-icon icon="lucide:zap" class="text-[var(--gold)] text-sm"></iconify-icon>
+                        <span class="text-[10px] font-medium tracking-[0.3em] uppercase text-[var(--gold)]">Limited Time</span>
+                    </span>
+                    <h2 class="font-display text-4xl md:text-6xl font-light tracking-tight mb-2">
+                        Winter <span class="font-serif italic text-[var(--gold)]">Sale</span>
+                    </h2>
+                    <p class="text-gray-500 text-xl font-light mb-8">Up to <span class="text-[var(--gold)] font-display text-2xl">40% Off</span></p>
+                    <p class="text-gray-400 font-light leading-relaxed mb-10 max-w-md">
+                        Explore our exclusive winter sale on premium oud and oriental fragrances. Hand-picked selections from the world's most prestigious houses.
+                    </p>
+                    <div class="flex gap-4 mb-12">
+                        <div class="glass-panel px-5 py-4 text-center rounded-sm min-w-[70px]" style="border:1px solid rgba(201,169,110,0.1)">
+                            <span id="days" class="font-display text-2xl font-light text-[var(--gold)] block">07</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-gray-600">Days</span>
+                        </div>
+                        <div class="glass-panel px-5 py-4 text-center rounded-sm min-w-[70px]" style="border:1px solid rgba(201,169,110,0.1)">
+                            <span id="hours" class="font-display text-2xl font-light text-[var(--gold)] block">14</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-gray-600">Hrs</span>
+                        </div>
+                        <div class="glass-panel px-5 py-4 text-center rounded-sm min-w-[70px]" style="border:1px solid rgba(201,169,110,0.1)">
+                            <span id="minutes" class="font-display text-2xl font-light text-[var(--gold)] block">32</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-gray-600">Min</span>
+                        </div>
+                        <div class="glass-panel px-5 py-4 text-center rounded-sm min-w-[70px]" style="border:1px solid rgba(201,169,110,0.1)">
+                            <span id="seconds" class="font-display text-2xl font-light text-[var(--gold)] block">58</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-gray-600">Sec</span>
+                        </div>
+                    </div>
+                    <a href="#shop" class="btn-gold text-[11px] tracking-[0.2em] uppercase px-10 py-4 rounded-sm inline-flex items-center gap-3">
+                        Shop The Sale
+                        <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                    </a>
+                </div>
+                <div class="relative fade-up hidden lg:block">
+                    <div class="img-glow">
+                        <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=750&fit=crop&q=80" alt="Sale Perfume"
+                            class="w-full h-[550px] object-cover rounded-sm" style="animation:float 6s ease-in-out infinite">
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 glass-panel p-5 rounded-sm" style="border:1px solid rgba(201,169,110,0.15);animation:pulse-gold 4s ease-in-out infinite">
+                        <span class="font-serif italic text-[var(--gold)] text-lg block">Starting from</span>
+                        <span class="font-display text-3xl font-light">$45</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fragrance Notes -->
+    <section id="notes" class="py-28 px-6 lg:px-8 bg-[#080808]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 fade-up">
+                <span class="text-[10px] font-medium tracking-[0.3em] uppercase text-[var(--gold)] mb-3 block">Understanding Scent</span>
+                <h2 class="font-display text-3xl md:text-5xl font-light tracking-tight mb-4">The Fragrance <span class="font-serif italic text-[var(--gold)]">Pyramid</span></h2>
+                <p class="text-gray-500 font-light max-w-xl mx-auto text-sm leading-relaxed">Every perfume unfolds in three acts — top notes that first impress, heart notes that define character, and base notes that linger on skin.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center fade-up">
+                <div class="relative flex flex-col items-center gap-0">
+                    <div id="noteTop" class="note-layer active-note w-52 md:w-64 py-7 text-center rounded-t-sm" style="background:linear-gradient(135deg,rgba(201,169,110,0.08),rgba(201,169,110,0.02));border:1px solid rgba(201,169,110,0.15)" onclick="showNoteInfo('top')">
+                        <span class="text-[10px] font-medium tracking-[0.2em] uppercase text-[var(--gold)] block mb-1">Top Notes</span>
+                        <span class="font-serif text-base">First Impression</span>
+                        <p class="text-gray-600 text-[10px] mt-1 tracking-wider">5 – 30 MINUTES</p>
+                    </div>
+                    <div id="noteHeart" class="note-layer w-72 md:w-80 py-7 text-center" style="background:linear-gradient(135deg,rgba(201,169,110,0.12),rgba(201,169,110,0.04));border-left:1px solid rgba(201,169,110,0.1);border-right:1px solid rgba(201,169,110,0.1)" onclick="showNoteInfo('heart')">
+                        <span class="text-[10px] font-medium tracking-[0.2em] uppercase text-[var(--gold)] block mb-1">Heart Notes</span>
+                        <span class="font-serif text-base">The Character</span>
+                        <p class="text-gray-600 text-[10px] mt-1 tracking-wider">20 – 60 MINUTES</p>
+                    </div>
+                    <div id="noteBase" class="note-layer w-80 md:w-96 py-7 text-center rounded-b-sm" style="background:linear-gradient(135deg,rgba(201,169,110,0.18),rgba(201,169,110,0.06));border:1px solid rgba(201,169,110,0.1)" onclick="showNoteInfo('base')">
+                        <span class="text-[10px] font-medium tracking-[0.2em] uppercase text-[var(--gold)] block mb-1">Base Notes</span>
+                        <span class="font-serif text-base">The Memory</span>
+                        <p class="text-gray-600 text-[10px] mt-1 tracking-wider">4 – 24 HOURS</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 md:p-10 rounded-sm" style="border:1px solid rgba(201,169,110,0.08)">
+                    <div id="noteInfo" style="transition:all 400ms ease">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section class="py-28 px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 fade-up">
+                <div>
+                    <span class="text-[10px] font-medium tracking-[0.3em] uppercase text-[var(--gold)] mb-3 block">Most Loved</span>
+                    <h2 class="font-display text-3xl md:text-5xl font-light tracking-tight">Bestsellers</h2>
+                </div>
+                <a href="#shop" class="inline-flex items-center gap-2 text-[11px] text-gray-500 hover:text-[var(--gold)] transition-colors tracking-[0.15em] uppercase">
+                    View All
+                    <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                </a>
+            </div>
+            <div id="bestsellerGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-up"></div>
+        </div>
+    </section>
+
+    <!-- Brands -->
+    <section id="brands" class="py-28 px-6 lg:px-8 bg-[#080808]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-[10px] font-medium tracking-[0.3em] uppercase text-[var(--gold)] mb-3 block">Authentic Collections</span>
+                <h2 class="font-display text-3xl md:text-5xl font-light tracking-tight">Featured <span class="font-serif italic text-[var(--gold)]">Brands</span></h2>
+            </div>
+            <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 fade-up">
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">CREED</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">DIOR</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">CHANEL</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">TOM FORD</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">VERSACE</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">GUCCI</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">YSL</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">ARMAF</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">MFK</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">INITIO</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">XERJOFF</span></div>
+                <div class="glass-card p-6 flex items-center justify-center h-28 rounded-sm cursor-pointer group"><span class="font-display text-sm tracking-[0.25em] text-gray-700 group-hover:text-[var(--gold)] transition-colors duration-500">ACQUA DI PARMA</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-28 px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-[10px] font-medium tracking-[0.3em] uppercase text-[var(--gold)] mb-3 block">Testimonials</span>
+                <h2 class="font-display text-3xl md:text-5xl font-light tracking-tight">What Our Clients <span class="font-serif italic text-[var(--gold)]">Say</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 fade-up">
+                <div class="glass-card p-8 rounded-sm" style="border:1px solid rgba(201,169,110,0.06)">
+                    <div class="flex gap-1 mb-5">
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                    </div>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed mb-8 italic">"The authenticity is unmatched. Every bottle I've received has been 100% genuine. The Oud collection is extraordinary — my go-to for all luxury fragrances."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-[var(--gold)]/10 flex items-center justify-center" style="border:1px solid rgba(201,169,110,0.15)">
+                            <span class="font-serif text-sm text-[var(--gold)]">A</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium">Ahmed Hassan</p>
+                            <p class="text-gray-600 text-[10px] tracking-wider uppercase">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-sm" style="border:1px solid rgba(201,169,110,0.06)">
+                    <div class="flex gap-1 mb-5">
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                    </div>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed mb-8 italic">"Fast delivery and stunning packaging. The Baccarat Rouge 540 smelled absolutely divine. NOIR has become my trusted destination. Highly recommended!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-[var(--gold)]/10 flex items-center justify-center" style="border:1px solid rgba(201,169,110,0.15)">
+                            <span class="font-serif text-sm text-[var(--gold)]">S</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium">Sarah Rehman</p>
+                            <p class="text-gray-600 text-[10px] tracking-wider uppercase">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-sm" style="border:1px solid rgba(201,169,110,0.06)">
+                    <div class="flex gap-1 mb-5">
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-filled" width="14"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="star-empty" width="14"></iconify-icon>
+                    </div>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed mb-8 italic">"Amazing variety and competitive pricing. The scent notes guide helped me pick the perfect fragrance for my husband. Will definitely order again!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-[var(--gold)]/10 flex items-center justify-center" style="border:1px solid rgba(201,169,110,0.15)">
+                            <span class="font-serif text-sm text-[var(--gold)]">F</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium">Fatima Khan</p>
+                            <p class="text-gray-600 text-[10px] tracking-wider uppercase">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-28 px-6 lg:px-8 bg-[#080808]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative fade-up">
+                    <div class="relative overflow-hidden rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1619994403073-2cec844b8e63?w=700&h=850&fit=crop&q=80" alt="Perfume Collection"
+                            class="w-full h-[550px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 glass-panel p-6 rounded-sm" style="border:1px solid rgba(201,169,110,0.15);animation:pulse-gold 4s ease-in-out infinite">
+                        <span class="font-display text-4xl font-light text-[var(--gold)] block">8+</span>
+                        <p class="text-gray-500 text-xs font-light mt-1">Years of Excellence</p>
+                    </div>
+                    <div class="absolute -top-4 -right-4 glass-panel p-4 rounded-sm" style="border:1px solid rgba(201,169,110,0.1)">
+                        <span class="font-display text-xl font-light text-[var(--gold)] block">100%</span>
+                        <p class="text-gray-600 text-[9px] tracking-wider uppercase">Authentic</p>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 fade-up">
+                    <span class="text-[10px] font-medium tracking-[0.3em] uppercase text-[var(--gold)] mb-3 block">Why NOIR</span>
+                    <h2 class="font-display text-3xl md:text-5xl font-light tracking-tight mb-6">A Fragrance Experience <span class="font-serif italic text-[var(--gold)]">Like No Other</span></h2>
+                    <p class="text-gray-400 font-light text-base leading-relaxed mb-12 max-w-lg">
+                        We believe every person deserves their signature scent. We curate only the finest authentic fragrances from around the world, delivered to your doorstep with care and precision.
+                    </p>
+                    <div class="space-y-8">
+                        <div class="flex gap-5">
+                            <div class="w-12 h-12 flex-shrink-0 rounded-sm bg-[var(--gold)]/5 flex items-center justify-center" style="border:1px solid rgba(201,169,110,0.12)">
+                                <iconify-icon icon="lucide:shield-check" class="text-[var(--gold)]" width="20"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-base tracking-wide mb-1">100% Authentic</h4>
+                                <p class="text-gray-600 font-light text-sm leading-relaxed">Every product sourced directly from authorized distributors. No clones, no imitations — ever.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="w-12 h-12 flex-shrink-0 rounded-sm bg-[var(--gold)]/5 flex items-center justify-center" style="border:1px solid rgba(201,169,110,0.12)">
+                                <iconify-icon icon="lucide:truck" class="text-[var(--gold)]" width="20"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-base tracking-wide mb-1">Express Delivery</h4>
+                                <p class="text-gray-600 font-light text-sm leading-relaxed">Same-day dispatch with tracked shipping. Receive your fragrances in 2–4 business days nationwide.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="w-12 h-12 flex-shrink-0 rounded-sm bg-[var(--gold)]/5 flex items-center justify-center" style="border:1px solid rgba(201,169,110,0.12)">
+                                <iconify-icon icon="lucide:refresh-ccw" class="text-[var(--gold)]" width="20"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-base tracking-wide mb-1">Easy Returns</h4>
+                                <p class="text-gray-600 font-light text-sm leading-relaxed">Not satisfied? Return within 14 days for a full refund. No questions asked, hassle-free process.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-28 px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=1920&h=600&fit=crop&q=80" alt="" class="w-full h-full object-cover opacity-8">
+            <div class="absolute inset-0 bg-[#050505]/95"></div>
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--gold)] opacity-[0.03] rounded-full blur-[180px]"></div>
+        <div class="max-w-xl mx-auto text-center relative z-10 fade-up">
+            <iconify-icon icon="lucide:mail" class="text-[var(--gold)] text-2xl mb-6"></iconify-icon>
+            <h2 class="font-display text-3xl md:text-4xl font-light tracking-tight mb-3">Stay in the <span class="font-serif italic text-[var(--gold)]">Scent Loop</span></h2>
+            <p class="text-gray-500 font-light text-sm leading-relaxed mb-10">
+                Get exclusive early access to new arrivals, special discounts, and fragrance tips.
+            </p>
+            <form id="newsletterForm" onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-3">
+                <input type="email" required placeholder="Your email address"
+                    class="flex-1 bg-neutral-900/80 border border-white/5 text-white px-6 py-4 rounded-sm focus:outline-none focus:border-[var(--gold)] transition-colors placeholder:text-gray-700 text-sm font-light">
+                <button type="submit" class="btn-gold text-[11px] tracking-[0.2em] uppercase px-8 py-4 rounded-sm whitespace-nowrap">Subscribe</button>
+            </form>
+            <p id="newsletterMsg" class="text-sm mt-4 hidden"></p>
+            <p class="text-gray-700 text-[10px] mt-5 tracking-wider uppercase">No spam. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- Instagram -->
+    <section class="py-20 px-6 lg:px-8 bg-[#080808]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 fade-up">
+                <span class="text-[10px] font-medium tracking-[0.3em] uppercase text-[var(--gold)] mb-2 block">@noirfragrances</span>
+                <h2 class="font-display text-2xl font-light tracking-tight">Follow Our <span class="font-serif italic text-[var(--gold)]">World</span></h2>
+            </div>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-2 fade-up">
+                <div class="relative group aspect-square overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1622434641406-a158123450f9?w=400&h=400&fit=crop&q=80" alt="" class="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center"><iconify-icon icon="lucide:instagram" class="text-white text-xl"></iconify-icon></div>
+                </div>
+                <div class="relative group aspect-square overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1594913504134-c40e3f564977?w=400&h=400&fit=crop&q=80" alt="" class="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center"><iconify-icon icon="lucide:instagram" class="text-white text-xl"></iconify-icon></div>
+                </div>
+                <div class="relative group aspect-square overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=400&fit=crop&q=80" alt="" class="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center"><iconify-icon icon="lucide:instagram" class="text-white text-xl"></iconify-icon></div>
+                </div>
+                <div class="relative group aspect-square overflow-hidden rounded-sm cursor-pointer hidden md:block">
+                    <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&h=400&fit=crop&q=80" alt="" class="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center"><iconify-icon icon="lucide:instagram" class="text-white text-xl"></iconify-icon></div>
+                </div>
+                <div class="relative group aspect-square overflow-hidden rounded-sm cursor-pointer hidden md:block">
+                    <img src="https://images.unsplash.com/photo-1610461888750-10bfc601b874?w=400&h=400&fit=crop&q=80" alt="" class="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center"><iconify-icon icon="lucide:instagram" class="text-white text-xl"></iconify-icon></div>
+                </div>
+                <div class="relative group aspect-square overflow-hidden rounded-sm cursor-pointer hidden md:block">
+                    <img src="https://images.unsplash.com/photo-1608528577891-eb055944f2e7?w=400&h=400&fit=crop&q=80" alt="" class="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center"><iconify-icon icon="lucide:instagram" class="text-white text-xl"></iconify-icon></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-20 pb-8 px-6 lg:px-8 border-t border-white/[0.03]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-2 md:col-span-1">
+                    <a href="#" class="font-display text-xl tracking-[0.3em] uppercase font-light inline-block mb-5">N<span class="text-[var(--gold)] font-medium">O</span>IR</a>
+                    <p class="text-gray-600 font-light text-sm leading-relaxed mb-6">Your destination for authentic luxury fragrances. Curated with passion, delivered with care.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 gold-border rounded-sm flex items-center justify-center text-gray-600 hover:text-[var(--gold)] hover:border-[var(--gold)] transition-all"><iconify-icon icon="lucide:facebook" width="14"></iconify-icon></a>
+                        <a href="#" class="w-9 h-9 gold-border rounded-sm flex items-center justify-center text-gray-600 hover:text-[var(--gold)] hover:border-[var(--gold)] transition-all"><iconify-icon icon="lucide:instagram" width="14"></iconify-icon></a>
+                        <a href="#" class="w-9 h-9 gold-border rounded-sm flex items-center justify-center text-gray-600 hover:text-[var(--gold)] hover:border-[var(--gold)] transition-all"><iconify-icon icon="lucide:twitter" width="14"></iconify-icon></a>
+                        <a href="#" class="w-9 h-9 gold-border rounded-sm flex items-center justify-center text-gray-600 hover:text-[var(--gold)] hover:border-[var(--gold)] transition-all"><iconify-icon icon="lucide:youtube" width="14"></iconify-icon></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-[10px] tracking-[0.25em] uppercase text-[var(--gold)] mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">Bestsellers</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">Sale</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">Gift Cards</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[10px] tracking-[0.25em] uppercase text-[var(--gold)] mb-6">Help</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">Returns</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">FAQs</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">Track Order</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[10px] tracking-[0.25em] uppercase text-[var(--gold)] mb-6">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3"><iconify-icon icon="lucide:map-pin" class="text-[var(--gold)] mt-0.5 flex-shrink-0" width="14"></iconify-icon><span class="text-gray-600 text-sm font-light">123 Fragrance Lane,<br>Gulberg III, Lahore</span></li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="lucide:phone" class="text-[var(--gold)] flex-shrink-0" width="14"></iconify-icon><a href="tel:+923001234567" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">+92 300 123 4567</a></li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="lucide:mail" class="text-[var(--gold)] flex-shrink-0" width="14"></iconify-icon><a href="mailto:hello@noir.pk" class="text-gray-600 hover:text-[var(--gold)] transition-colors text-sm font-light">hello@noir.pk</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/[0.03] pt-8 mb-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <span class="text-gray-700 text-[10px] tracking-[0.2em] uppercase">Secure Payment</span>
+                    <div class="flex items-center gap-3">
+                        <span class="text-gray-700 text-[11px] font-light border border-white/5 px-3 py-1 rounded-sm">VISA</span>
+                        <span class="text-gray-700 text-[11px] font-light border border-white/5 px-3 py-1 rounded-sm">MC</span>
+                        <span class="text-gray-700 text-[11px] font-light border border-white/5 px-3 py-1 rounded-sm">JazzCash</span>
+                        <span class="text-gray-700 text-[11px] font-light border border-white/5 px-3 py-1 rounded-sm">EasyPaisa</span>
+                        <span class="text-gray-700 text-[11px] font-light border border-white/5 px-3 py-1 rounded-sm">COD</span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/[0.03] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-700 text-xs font-light">&copy; 2025 NOIR Fragrances. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-700 hover:text-gray-500 transition-colors text-xs font-light">Privacy Policy</a>
+                    <a href="#" class="text-gray-700 hover:text-gray-500 transition-colors text-xs font-light">Terms</a>
+                    <a href="#" class="text-gray-700 hover:text-gray-500 transition-colors text-xs font-light">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        class="fixed bottom-6 right-6 w-11 h-11 bg-[var(--gold)] hover:bg-[var(--gold-light)] text-[#050505] rounded-sm flex items-center justify-center transition-all duration-500 opacity-0 translate-y-4 pointer-events-none z-40 shadow-lg" style="box-shadow:0 4px 20px rgba(201,169,110,0.2)">
+        <iconify-icon icon="lucide:chevron-up" width="18"></iconify-icon>
+    </button>
+
+<script>
+// ============ DATA ============
+const products = [
+    { id:1, name:"Aventus", brand:"Creed", price:385, oldPrice:450, category:"men", size:"100ml", rating:5, img:"photo-1541643600914-78b084683601", badge:"Bestseller", badgeType:"gold" },
+    { id:2, name:"Baccarat Rouge 540", brand:"Maison Francis Kurkdjian", price:320, oldPrice:null, category:"unisex", size:"70ml", rating:5, img:"photo-1588405748880-12d1d2a59f75", badge:"Trending", badgeType:"gold" },
+    { id:3, name:"Sauvage EDP", brand:"Dior", price:175, oldPrice:210, category:"men", size:"100ml", rating:5, img:"photo-1615634260167-c8cdede054de", badge:null },
+    { id:4, name:"Coco Mademoiselle", brand:"Chanel", price:195, oldPrice:null, category:"women", size:"50ml", rating:4, img:"photo-1595425964272-fc617fa16e18", badge:null },
+    { id:5, name:"Tobacco Vanille", brand:"Tom Ford", price:295, oldPrice:340, category:"unisex", size:"50ml", rating:5, img:"photo-1557170334-a9632e77c6e4", badge:"Sale", badgeType:"red" },
+    { id:6, name:"Black Orchid", brand:"Tom Ford", price:220, oldPrice:null, category:"women", size:"50ml", rating:4, img:"photo-1587017539504-67cfbddac569", badge:null },
+    { id:7, name:"Oud Wood", brand:"Tom Ford", price:280, oldPrice:320, category:"men", size:"50ml", rating:5, img:"photo-1563170351-be82bc888aa4", badge:"Sale", badgeType:"red" },
+    { id:8, name:"Good Girl", brand:"Carolina Herrera", price:145, oldPrice:null, category:"women", size:"80ml", rating:4, img:"photo-1523293182086-7651a899d37f", badge:"New", badgeType:"gold" },
+];
+
+const bestsellers = [
+    { id:9, name:"Oud Royal Intense", brand:"Armaf", price:85, oldPrice:120, size:"100ml EDP", rating:5, img:"photo-1608528577891-eb055944f2e7", badge:"40% Off", badgeType:"red", desc:"A rich, opulent oud fragrance with saffron, rose, and amber notes. Perfect for evening wear and special occasions." },
+    { id:10, name:"Club de Nuit Intense", brand:"Armaf", price:45, oldPrice:65, size:"105ml EDP", rating:5, img:"photo-1590736969955-71cc94901144", badge:"Top Rated", badgeType:"gold", desc:"The finest Creed Aventus alternative. Pineapple, birch, musk, and ambergris create an unforgettable signature scent." },
+    { id:11, name:"Tres Nuit", brand:"Luna Rossa", price:38, oldPrice:null, size:"100ml EDT", rating:4, img:"photo-1608181831718-2501a03c0631", badge:"Value Pick", badgeType:"gold", desc:"Fresh and clean with lavender, lemon, and vetiver. An incredible everyday fragrance at an unbeatable price." },
+];
+
+// ============ CART ============
+let cart = [];
+function addToCart(id, isB=false){
+    const p=(isB?bestsellers:products).find(x=>x.id===id);if(!p)return;
+    const ex=cart.find(x=>x.id===id);
+    if(ex)ex.qty++;else cart.push({...p,qty:1});
+    updateCartUI();showToast(`${p.name} added to bag`);
+}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCartUI();}
+function updateCartUI(){
+    const cnt=document.getElementById('cartCount'),list=document.getElementById('cartList'),empty=document.getElementById('emptyCart'),foot=document.getElementById('cartFooter'),total=document.getElementById('cartTotal'),countTxt=document.getElementById('cartItemCount');
+    const ti=cart.reduce((s,i)=>s+i.qty,0),tp=cart.reduce((s,i)=>s+i.price*i.qty,0);
+    if(ti>0){cnt.classList.remove('hidden');cnt.textContent=ti;empty.classList.add('hidden');list.classList.remove('hidden');foot.classList.remove('hidden')}
+    else{cnt.classList.add('hidden');empty.classList.remove('hidden');list.classList.add('hidden');foot.classList.add('hidden')}
+    total.textContent=`$${tp}`;countTxt.textContent=`${ti} item${ti!==1?'s':''}`;
+    list.innerHTML=cart.map(i=>`
+        <div class="flex gap-4 p-3 bg-white/[0.02] rounded-sm" style="border:1px solid rgba(201,169,110,0.05)">
+            <div class="w-16 h-20 flex-shrink-0 bg-neutral-900 rounded-sm overflow-hidden"><img src="https://images.unsplash.com/${i.img}?w=160&h=200&fit=crop&q=80" alt="${i.name}" class="w-full h-full object-cover opacity-80"></div>
+            <div class="flex-1 min-w-0">
+                <p class="text-[9px] tracking-[0.15em] uppercase text-gray-600 mb-0.5">${i.brand}</p>
+                <p class="text-sm font-medium truncate">${i.name}</p>
+                <p class="text-[10px] text-gray-700 mt-0.5">${i.size||''}</p>
+                <div class="flex items-center justify-between mt-2"><span class="text-[var(--gold)] font-display text-sm">$${i.price}</span><div class="flex items-center gap-3"><span class="text-gray-600 text-xs">×${i.qty}</span><button onclick="removeFromCart(${i.id})" class="text-gray-700 hover:text-[var(--red)] transition-colors"><iconify-icon icon="lucide:trash-2" width="13"></iconify-icon></button></div></div>
+            </div>
+        </div>`).join('');
+}
+function toggleCart(){
+    const s=document.getElementById('cartSidebar'),o=document.getElementById('cartOverlay'),open=!s.classList.contains('translate-x-full');
+    if(open){s.classList.add('translate-x-full');o.classList.add('opacity-0','pointer-events-none');document.body.style.overflow=''}
+    else{s.classList.remove('translate-x-full');o.classList.remove('opacity-0','pointer-events-none');document.body.style.overflow='hidden'}
+}
+
+// ============ TOAST ============
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+
+// ============ SEARCH ============
+function toggleSearch(){const o=document.getElementById('searchOverlay');o.classList.toggle('active');if(o.classList.contains('active')){document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('searchInput').focus(),250)}else document.body.style.overflow=''}
+
+// ============ MOBILE MENU ============
+function toggleMenu(){const m=document.getElementById('mobileMenu'),b=document.getElementById('menuBtn'),open=m.style.maxHeight&&m.style.maxHeight!=='0px';if(open){m.style.maxHeight='0px';b.innerHTML='<iconify-icon icon="lucide:menu" width="22"></iconify-icon>'}else{m.style.maxHeight=m.scrollHeight+'px';b.innerHTML='<iconify-icon icon="lucide:x" width="22"></iconify-icon>'}}
+
+// ============ RENDER PRODUCTS ============
+function renderProducts(filter='all'){
+    const g=document.getElementById('productGrid'),f=filter==='all'?products:products.filter(p=>p.category===filter);
+    g.innerHTML=f.map(p=>`
+        <div class="glass-card rounded-sm overflow-hidden group">
+            <div class="relative aspect-[3/4] overflow-hidden bg-neutral-900">
+                <img src="https://images.unsplash.com/${p.img}?w=400&h=530&fit=crop&q=80" alt="${p.name}" class="product-img w-full h-full object-cover opacity-75">
+                ${p.badge?`<span class="absolute top-3 left-3 badge ${p.badgeType==='red'?'badge-red':'badge-gold'}">${p.badge}</span>`:''}
+                <button onclick="event.stopPropagation();addToCart(${p.id})" class="absolute top-3 right-3 w-8 h-8 bg-black/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white/60 hover:text-[var(--gold)] hover:bg-black/60 transition-all opacity-0 group-hover:opacity-100">
+                    <iconify-icon icon="lucide:shopping-bag" width="13"></iconify-icon>
+                </button>
+                <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                    <button onclick="addToCart(${p.id})" class="w-full btn-gold text-[10px] tracking-[0.15em] uppercase py-3 rounded-sm">Add to Bag</button>
+                </div>
+            </div>
+            <div class="p-4">
+                <p class="text-[9px] tracking-[0.2em] uppercase text-gray-600 mb-1">${p.brand}</p>
+                <h3 class="font-display text-sm tracking-wide mb-2">${p.name}</h3>
+                <div class="flex items-center gap-0.5 mb-2">${Array(5).fill(0).map((_,i)=>`<iconify-icon icon="lucide:star" class="${i<p.rating?'star-filled':'star-empty'}" width="11"></iconify-icon>`).join('')}</div>
+                <div class="flex items-center gap-2">
+                    <span class="font-display text-base text-[var(--gold)]">$${p.price}</span>
+                    ${p.oldPrice?`<span class="text-gray-700 text-xs line-through">$${p.oldPrice}</span>`:''}
+                </div>
+            </div>
+        </div>`).join('');
+}
+
+// ============ RENDER BESTSELLERS ============
+function renderBestsellers(){
+    document.getElementById('bestsellerGrid').innerHTML=bestsellers.map(p=>`
+        <div class="glass-card rounded-sm overflow-hidden group" style="border:1px solid rgba(201,169,110,0.06)">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+                <img src="https://images.unsplash.com/${p.img}?w=600&h=450&fit=crop&q=80" alt="${p.name}" class="product-img w-full h-full object-cover opacity-70">
+                <span class="absolute top-3 left-3 badge ${p.badgeType==='red'?'badge-red':'badge-gold'}">${p.badge}</span>
+            </div>
+            <div class="p-6">
+                <p class="text-[9px] tracking-[0.2em] uppercase text-gray-600 mb-1">${p.brand}</p>
+                <h3 class="font-display text-lg tracking-wide mb-2">${p.name}</h3>
+                <p class="text-gray-600 font-light text-xs leading-relaxed mb-4">${p.desc}</p>
+                <div class="flex items-center gap-0.5 mb-4">${Array(5).fill(0).map((_,i)=>`<iconify-icon icon="lucide:star" class="${i<p.rating?'star-filled':'star-empty'}" width="12"></iconify-icon>`).join('')}<span class="text-gray-700 text-[10px] ml-1">(${Math.floor(Math.random()*200+50)})</span></div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2"><span class="font-display text-lg text-[var(--gold)]">$${p.price}</span>${p.oldPrice?`<span class="text-gray-700 text-xs line-through">$${p.oldPrice}</span>`:''}</div>
+                    <button onclick="addToCart(${p.id},true)" class="btn-outline-gold text-[10px] tracking-[0.15em] uppercase px-5 py-2.5 rounded-sm">Add</button>
+                </div>
+            </div>
+        </div>`).join('');
+}
+
+// ============ FILTERS ============
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(x=>{x.classList.remove('active');x.classList.add('text-gray-600')});
+    b.classList.add('active');b.classList.remove('text-gray-600');renderProducts(b.dataset.filter);
+}));
+
+// ============ FRAGRANCE NOTES ============
+const noteData={
+    top:{icon:'lucide:wind',title:'Top Notes',sub:'The opening act',desc:'Top notes are the first scent you experience when applying a perfume. They are light, fresh, and evaporate quickly, creating that crucial first impression that draws you in.',tags:['Bergamot','Lemon','Lavender','Pink Pepper','Pineapple','Saffron','Ginger','Neroli'],w:'20%',l:'~20% of fragrance composition'},
+    heart:{icon:'lucide:heart',title:'Heart Notes',sub:'The soul of the fragrance',desc:'Heart notes emerge once the top notes fade. They form the core character of the perfume — this is what the fragrance is truly "about". More rounded, complex, and deeply personal.',tags:['Rose','Jasmine','Iris','Lily','Ylang-Ylang','Geranium','Cinnamon','Cardamom'],w:'50%',l:'~50% of fragrance composition'},
+    base:{icon:'lucide:anchor',title:'Base Notes',sub:'The lasting memory',desc:'Base notes are the heaviest and longest-lasting elements. They anchor the fragrance and linger on skin for hours, giving it depth, warmth, and that unforgettable trail.',tags:['Oud','Amber','Musk','Vanilla','Sandalwood','Patchouli','Tonka Bean','Cedarwood'],w:'30%',l:'~30% of fragrance composition'}
+};
+function showNoteInfo(t){
+    document.querySelectorAll('.note-layer').forEach(x=>x.classList.remove('active-note'));
+    document.getElementById('note'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('active-note');
+    const d=noteData[t],p=document.getElementById('noteInfo');
+    p.style.opacity='0';p.style.transform='translateY(10px)';
+    setTimeout(()=>{p.innerHTML=`
+        <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-full bg-[var(--gold)]/10 flex items-center justify-center" style="border:1px solid rgba(201,169,110,0.15)"><iconify-icon icon="${d.icon}" class="text-[var(--gold)]"></iconify-icon></div><div><h3 class="font-display text-xl tracking-wide">${d.title}</h3><p class="text-gray-600 text-xs">${d.sub}</p></div></div>
+        <p class="text-gray-400 font-light text-sm leading-relaxed mb-6">${d.desc}</p>
+        <div class="flex flex-wrap gap-2 mb-6">${d.tags.map(x=>`<span class="px-3 py-1.5 bg-white/[0.03] rounded-sm text-xs text-gray-400" style="border:1px solid rgba(201,169,110,0.08)">${x}</span>`).join('')}</div>
+        <div class="relative h-1.5 bg-white/[0.03] rounded-full overflow-hidden"><div class="absolute left-0 top-0 h-full rounded-full transition-all duration-700" style="width:${d.w};background:linear-gradient(90deg,var(--gold),transparent)"></div></div>
+        <p class="text-gray-700 text-[10px] mt-2 text-right tracking-wider">${d.l}</p>`;
+        p.style.opacity='1';p.style.transform='translateY(0)'},250);
+}
+
+// ============ COUNTDOWN ============
+function startCountdown(){const e=new Date();e.setDate(e.getDate()+7);e.setHours(e.getHours()+14);e.setMinutes(e.getMinutes()+32);
+    function u(){const n=new Date(),d=e-n;if(d<=0)return;
+        document.getElementById('days').textContent=String(Math.floor(d/864e5)).padStart(2,'0');
+        document.getElementById('hours').textContent=String(Math.floor(d%864e5/36e5)).padStart(2,'0');
+        document.getElementById('minutes').textContent=String(Math.floor(d%36e5/6e4)).padStart(2,'0');
+        document.getElementById('seconds').textContent=String(Math.floor(d%6e4/1e3)).padStart(2,'0')}
+    u();setInterval(u,1000)}
+
+// ============ NEWSLETTER ============
+function handleNewsletter(e){e.preventDefault();const m=document.getElementById('newsletterMsg');m.classList.remove('hidden');m.classList.add('text-[var(--gold)]');m.textContent='✓ Thank you! You\'ve been subscribed successfully.';e.target.reset();setTimeout(()=>m.classList.add('hidden'),4000)}
+
+// ============ SCROLL ANIMATIONS ============
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+
+// ============ BACK TO TOP ============
+function initBackToTop(){const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>{if(window.scrollY>600){b.classList.remove('opacity-0','translate-y-4','pointer-events-none');b.classList.add('opacity-100','translate-y-0')}else{b.classList.add('opacity-0','translate-y-4','pointer-events-none');b.classList.remove('opacity-100','translate-y-0')}})}
+
+// ============ NAVBAR ============
+function initNavbar(){const n=document.getElementById('navbar'),m=document.getElementById('marqueeBar');window.addEventListener('scroll',()=>{if(window.scrollY>80){n.style.background='rgba(5,5,5,0.98)';m.style.opacity='0';m.style.pointerEvents='none'}else{n.style.background='rgba(10,10,10,0.85)';m.style.opacity='1';m.style.pointerEvents='auto'}})}
+
+// ============ KEYBOARD ============
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=document.getElementById('searchOverlay');if(s.classList.contains('active'))toggleSearch();const c=document.getElementById('cartSidebar');if(!c.classList.contains('translate-x-full'))toggleCart()}if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();toggleSearch()}});
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded',()=>{
+    renderProducts();renderBestsellers();startCountdown();initBackToTop();initNavbar();
+    document.getElementById('noteInfo').style.transition='all 400ms ease';
+    document.getElementById('marqueeBar').style.transition='opacity 300ms ease';
+    document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+    showNoteInfo('top');
+});
+</script>
+</body>
+</html>
